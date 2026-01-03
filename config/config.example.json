@@ -1,0 +1,336 @@
+{
+  "panels": [
+    {
+      "id": "main_support",
+      "channelId": "CHANNEL_ID_HERE",
+      "messageId": null,
+      "title": "TITOLO",
+      "description": "Clicca un pulsante per aprire un ticket",
+      "color": "#5865F2",
+      "thumbnail": null,
+      "image": null,
+      "buttons": [
+        {
+          "id": "support_general",
+          "label": "Supporto Generale",
+          "emoji": "💬",
+          "style": "Primary",
+          "action": {
+            "type": "create_ticket",
+            "categoryId": "CATEGORY_ID_HERE",
+            "channelName": "ticket-{username}",
+            "ticketType": "general",
+            "pingRoles": ["ROLE_ID_HERE"],
+            "embed": {
+              "title": "Ticket Supporto Generale",
+              "description": "Grazie per aver aperto un ticket. Un membro dello staff ti assisterà a breve.",
+              "color": "#00FF00"
+            },
+            "buttons": [
+              {
+                "id": "close_ticket",
+                "label": "Chiudi Ticket",
+                "emoji": "🔒",
+                "style": "Danger",
+                "action": {
+                  "type": "close_ticket"
+                }
+              },
+              {
+                "id": "claim_ticket",
+                "label": "Prendi in carico",
+                "emoji": "✋",
+                "style": "Success",
+                "action": {
+                  "type": "claim_ticket",
+                  "allowedRoles": ["STAFF_ROLE_ID"]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "support_technical",
+          "label": "Supporto Tecnico",
+          "emoji": "⚙️",
+          "style": "Secondary",
+          "action": {
+            "type": "send_panel",
+            "panelId": "technical_options"
+          }
+        },
+        {
+          "id": "support_report",
+          "label": "Report",
+          "emoji": "🚨",
+          "style": "Danger",
+          "action": {
+            "type": "create_ticket",
+            "categoryId": "CATEGORY_ID_HERE",
+            "channelName": "report-{username}",
+            "ticketType": "report",
+            "pingRoles": ["MOD_ROLE_ID"],
+            "modal": {
+              "title": "Report Utente/Contenuto",
+              "questions": [
+                {
+                  "id": "reported_user",
+                  "label": "Utente/Contenuto da segnalare",
+                  "style": "short",
+                  "placeholder": "Nome utente o link al messaggio",
+                  "required": true,
+                  "maxLength": 100
+                },
+                {
+                  "id": "reason",
+                  "label": "Motivo del report",
+                  "style": "paragraph",
+                  "placeholder": "Descrivi in dettaglio cosa è successo...",
+                  "required": true,
+                  "minLength": 10,
+                  "maxLength": 1000
+                },
+                {
+                  "id": "evidence",
+                  "label": "Prove (link, screenshot, etc)",
+                  "style": "paragraph",
+                  "placeholder": "Link a screenshot o altre prove",
+                  "required": false,
+                  "maxLength": 500
+                }
+              ]
+            },
+            "embed": {
+              "title": "Report Utente/Contenuto",
+              "description": "Grazie per la segnalazione. Un moderatore la esaminerà al più presto.",
+              "color": "#FF0000"
+            },
+            "buttons": [
+              {
+                "id": "close_ticket",
+                "label": "Chiudi",
+                "emoji": "🔒",
+                "style": "Danger",
+                "action": {
+                  "type": "close_ticket"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "technical_options",
+      "ephemeral": true,
+      "title": "⚙️ Supporto Tecnico",
+      "description": "Seleziona il tipo di problema tecnico",
+      "color": "#FFA500",
+      "buttons": [
+        {
+          "id": "tech_bug",
+          "label": "Bug/Errore",
+          "emoji": "🐛",
+          "style": "Danger",
+          "action": {
+            "type": "create_ticket",
+            "categoryId": "CATEGORY_ID_HERE",
+            "channelName": "bug-{username}",
+            "ticketType": "bug",
+            "pingRoles": ["DEV_ROLE_ID"],
+            "embed": {
+              "title": "Report Bug",
+              "description": "Descrivi il bug riscontrato in modo dettagliato.",
+              "color": "#FF0000"
+            },
+            "buttons": [
+              {
+                "id": "close_ticket",
+                "label": "Chiudi",
+                "emoji": "🔒",
+                "style": "Danger",
+                "action": {
+                  "type": "close_ticket"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "tech_help",
+          "label": "Aiuto Tecnico",
+          "emoji": "🔧",
+          "style": "Primary",
+          "action": {
+            "type": "create_ticket",
+            "categoryId": "CATEGORY_ID_HERE",
+            "channelName": "tech-{username}",
+            "ticketType": "technical",
+            "pingRoles": ["SUPPORT_ROLE_ID"],
+            "embed": {
+              "title": "Assistenza Tecnica",
+              "description": "Descrivi il problema tecnico che stai riscontrando.",
+              "color": "#FFA500"
+            },
+            "buttons": [
+              {
+                "id": "close_ticket",
+                "label": "Chiudi",
+                "emoji": "🔒",
+                "style": "Danger",
+                "action": {
+                  "type": "close_ticket"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "tech_back",
+          "label": "Indietro",
+          "emoji": "⬅️",
+          "style": "Secondary",
+          "action": {
+            "type": "send_panel",
+            "panelId": "main_support"
+          }
+        }
+      ]
+    },
+    {
+      "id": "support_with_menu",
+      "channelId": "CHANNEL_ID_HERE",
+      "messageId": null,
+      "type": "selectMenu",
+      "title": "🎫 Supporto con Menu",
+      "description": "Seleziona il tipo di assistenza dal menu sottostante",
+      "color": "#5865F2",
+      "selectMenus": [
+        {
+          "id": "support_select",
+          "placeholder": "Scegli il tipo di supporto...",
+          "options": [
+            {
+              "label": "Supporto Generale",
+              "value": "general_support",
+              "description": "Assistenza generale e domande",
+              "emoji": "💬",
+              "action": {
+                "type": "create_ticket",
+                "categoryId": "CATEGORY_ID_HERE",
+                "channelName": "ticket-{username}",
+                "ticketType": "general",
+                "pingRoles": ["ROLE_ID_HERE"],
+                "embed": {
+                  "title": "Ticket Supporto Generale",
+                  "description": "Un membro dello staff ti assisterà a breve.",
+                  "color": "#00FF00"
+                },
+                "buttons": [
+                  {
+                    "id": "close_general",
+                    "label": "Chiudi",
+                    "emoji": "🔒",
+                    "style": "Danger",
+                    "action": {
+                      "type": "close_ticket"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Supporto Tecnico",
+              "value": "tech_support",
+              "description": "Problemi tecnici e bug",
+              "emoji": "⚙️",
+              "action": {
+                "type": "create_ticket",
+                "categoryId": "CATEGORY_ID_HERE",
+                "channelName": "tech-{username}",
+                "ticketType": "technical",
+                "pingRoles": ["TECH_ROLE_ID"],
+                "modal": {
+                  "title": "Informazioni Problema Tecnico",
+                  "questions": [
+                    {
+                      "id": "issue_description",
+                      "label": "Descrizione del problema",
+                      "style": "paragraph",
+                      "placeholder": "Descrivi dettagliatamente il problema...",
+                      "required": true,
+                      "minLength": 20,
+                      "maxLength": 1000
+                    },
+                    {
+                      "id": "steps",
+                      "label": "Passi per riprodurre",
+                      "style": "paragraph",
+                      "placeholder": "1. Fai questo...\n2. Poi questo...",
+                      "required": false,
+                      "maxLength": 500
+                    }
+                  ]
+                },
+                "embed": {
+                  "title": "Supporto Tecnico",
+                  "description": "Il team tecnico esaminerà il tuo problema.",
+                  "color": "#FFA500"
+                },
+                "buttons": [
+                  {
+                    "id": "close_tech",
+                    "label": "Chiudi",
+                    "emoji": "🔒",
+                    "style": "Danger",
+                    "action": {
+                      "type": "close_ticket"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Report",
+              "value": "report_user",
+              "description": "Segnala utenti o contenuti",
+              "emoji": "🚨",
+              "action": {
+                "type": "create_ticket",
+                "categoryId": "CATEGORY_ID_HERE",
+                "channelName": "report-{username}",
+                "ticketType": "report",
+                "pingRoles": ["MOD_ROLE_ID"],
+                "embed": {
+                  "title": "Report",
+                  "description": "Un moderatore esaminerà la segnalazione.",
+                  "color": "#FF0000"
+                },
+                "buttons": [
+                  {
+                    "id": "close_report",
+                    "label": "Chiudi",
+                    "emoji": "🔒",
+                    "style": "Danger",
+                    "action": {
+                      "type": "close_ticket"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "maxTicketsPerUser": 3,
+    "transcriptChannelId": "TRANSCRIPT_CHANNEL_ID",
+    "staffRoles": ["ID"],
+    "logChannelId": "LOG_CHANNEL_ID",
+    "closeAfterInactivityHours": 48,
+    "allowReopenTickets": true,
+    "transcriptFormat": "txt"
+  }
+}
